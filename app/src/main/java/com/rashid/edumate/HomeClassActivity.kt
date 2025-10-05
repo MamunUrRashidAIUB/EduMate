@@ -7,21 +7,18 @@ import android.widget.FrameLayout
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
-import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.rashid.edumate.adapter.ClassAdapter
 import com.rashid.edumate.models.ClassModel
 import com.rashid.edumate.repository.ClassRepository
-import com.rashid.edumate.utils.AuthManager
 
-class HomeClassActivity : AppCompatActivity() {
+class HomeClassActivity : BaseActivity() {
     
     private lateinit var classAdapter: ClassAdapter
     private lateinit var recyclerView: RecyclerView
     private lateinit var emptyStateText: TextView
     private lateinit var classRepository: ClassRepository
-    private lateinit var authManager: AuthManager
     
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -36,7 +33,6 @@ class HomeClassActivity : AppCompatActivity() {
     
     private fun initializeComponents() {
         classRepository = ClassRepository()
-        authManager = AuthManager(this)
         
         // Find views (we'll update the layout to include RecyclerView)
         recyclerView = findViewById(R.id.classesRecyclerView)
@@ -74,7 +70,7 @@ class HomeClassActivity : AppCompatActivity() {
     
     private fun loadClasses() {
         // Debug: Check if user is authenticated
-        if (!AuthManager(this).isUserLoggedIn()) {
+        if (!authManager.isUserLoggedIn()) {
             Toast.makeText(this, "User not logged in!", Toast.LENGTH_LONG).show()
             showEmptyState()
             return
@@ -109,7 +105,7 @@ class HomeClassActivity : AppCompatActivity() {
         
         // Add click to refresh with debug info
         emptyStateText.setOnClickListener {
-            val user = AuthManager(this).getCurrentUser()
+            val user = authManager.getCurrentUser()
             Toast.makeText(this, "🔄 Refreshing for user: ${user?.uid}", Toast.LENGTH_LONG).show()
             loadClasses()
         }

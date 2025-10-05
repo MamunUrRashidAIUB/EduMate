@@ -2,15 +2,12 @@ package com.rashid.edumate
 
 import android.os.Bundle
 import android.widget.*
-import androidx.appcompat.app.AppCompatActivity
 import com.rashid.edumate.models.ClassModel
 import com.rashid.edumate.repository.ClassRepository
-import com.rashid.edumate.utils.AuthManager
 
-class AddClassActivity : AppCompatActivity() {
+class AddClassActivity : BaseActivity() {
     
     private lateinit var classRepository: ClassRepository
-    private lateinit var authManager: AuthManager
     
     // UI Elements
     private lateinit var classNameInput: EditText
@@ -32,7 +29,6 @@ class AddClassActivity : AppCompatActivity() {
         
         // Initialize components
         classRepository = ClassRepository()
-        authManager = AuthManager(this)
         selectedDays = mutableSetOf()
         
         // Initialize UI

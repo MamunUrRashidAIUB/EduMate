@@ -9,13 +9,11 @@ import android.view.Window
 import android.widget.Button
 import android.widget.ImageView
 import android.widget.TextView
-import androidx.appcompat.app.AppCompatActivity
+import android.widget.Toast
 import androidx.cardview.widget.CardView
-import com.rashid.edumate.utils.AuthManager
 
-class home : AppCompatActivity() {
+class home : BaseActivity() {
     
-    private lateinit var authManager: AuthManager
     private lateinit var greetingTextView: TextView
     private lateinit var profileIcon: ImageView
     
@@ -23,29 +21,12 @@ class home : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.home)
         
-        // Initialize AuthManager
-        authManager = AuthManager(this)
-        
-        // Check authentication state
-        checkAuthenticationState()
-        
         // Initialize UI components
         initializeViews()
         setupClickListeners()
         
         // Update greeting with user name
         updateGreeting()
-    }
-    
-    private fun checkAuthenticationState() {
-        // If user is not logged in, redirect to login
-        if (!authManager.isUserLoggedIn()) {
-            val intent = Intent(this, LoginActivity::class.java)
-            intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
-            startActivity(intent)
-            finish()
-            return
-        }
     }
     
     private fun initializeViews() {
@@ -79,6 +60,13 @@ class home : AppCompatActivity() {
         profileIcon.setOnClickListener {
             showProfileDialog()
         }
+    }
+    
+    override fun highlightCurrentScreen() {
+        val homeButton = findViewById<ImageView>(R.id.homeButton)
+        homeButton?.imageTintList = android.content.res.ColorStateList.valueOf(
+            android.graphics.Color.parseColor("#E2F163")
+        )
     }
     
     private fun updateGreeting() {

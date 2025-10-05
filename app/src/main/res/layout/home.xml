@@ -38,123 +38,6 @@
         app:layout_constraintTop_toTopOf="parent"
         app:tint="@color/white" />
 
-    <LinearLayout
-        android:id="@+id/circularIconsContainer"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="24dp"
-        android:layout_marginTop="32dp"
-        android:layout_marginEnd="24dp"
-        android:orientation="horizontal"
-        android:weightSum="4"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/greetingText">
-
-        <!-- Attendance Summary -->
-        <LinearLayout
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:gravity="center"
-            android:orientation="vertical">
-
-            <ImageView
-                android:layout_width="48dp"
-                android:layout_height="48dp"
-                android:background="@drawable/baseline_note_24"
-                android:padding="12dp"
-                android:src="@drawable/baseline_note_24"
-                app:tint="@color/yellow" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:text="Attendance\nSummary"
-                android:textAlignment="center"
-                android:textColor="#E2F163"
-                android:textSize="12sp" />
-        </LinearLayout>
-
-        <!-- Events Reminders -->
-        <LinearLayout
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:gravity="center"
-            android:orientation="vertical">
-
-            <ImageView
-                android:layout_width="48dp"
-                android:layout_height="48dp"
-                android:background="@drawable/outline_accessibility_24"
-                android:padding="12dp"
-                android:src="@drawable/outline_accessibility_24"
-                app:tint="@color/yellow" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:text="Events\nReminders"
-                android:textAlignment="center"
-                android:textColor="#E2F163"
-                android:textSize="12sp" />
-        </LinearLayout>
-
-        <!-- Assignment Progress -->
-        <LinearLayout
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:gravity="center"
-            android:orientation="vertical">
-
-            <ImageView
-                android:layout_width="48dp"
-                android:layout_height="48dp"
-                android:background="@drawable/outline_account_child_invert_24"
-                android:padding="12dp"
-                android:src="@drawable/outline_account_child_invert_24"
-                app:tint="@color/yellow" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:text="Assignment\nProgress"
-                android:textAlignment="center"
-                android:textColor="#E2F163"
-                android:textSize="12sp" />
-        </LinearLayout>
-
-        <!-- Community -->
-        <LinearLayout
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:gravity="center"
-            android:orientation="vertical">
-
-            <ImageView
-                android:layout_width="48dp"
-                android:layout_height="48dp"
-                android:background="@drawable/outline_adjust_24"
-                android:padding="12dp"
-                android:src="@drawable/outline_adjust_24"
-                app:tint="@color/yellow" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:text="Community"
-                android:textAlignment="center"
-                android:textColor="#E2F163"
-                android:textSize="12sp" />
-        </LinearLayout>
-    </LinearLayout>
 <!--main section-->
     <ScrollView
         android:id="@+id/scrollView2"
@@ -163,7 +46,7 @@
         android:layout_marginTop="32dp"
         android:layout_marginBottom="16dp"
         android:fillViewport="true"
-        app:layout_constraintTop_toBottomOf="@id/circularIconsContainer"
+        app:layout_constraintTop_toBottomOf="@id/greetingText"
         app:layout_constraintBottom_toTopOf="@id/bottomNav">
 
         <LinearLayout
@@ -318,6 +201,17 @@
         app:layout_constraintStart_toStartOf="parent">
 
         <ImageView
+            android:id="@+id/scannerButton"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:src="@drawable/outline_barcode_scanner_24"
+            android:contentDescription="Scanner"
+            android:scaleType="centerInside"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            app:tint="@color/white" />
+            
+        <ImageView
             android:id="@+id/homeButton"
             android:layout_width="0dp"
             android:layout_height="match_parent"
@@ -325,25 +219,19 @@
             android:src="@drawable/outline_add_home_24"
             android:contentDescription="Home"
             android:scaleType="centerInside"
-            android:background="?attr/selectableItemBackgroundBorderless" />
+            android:background="?attr/selectableItemBackgroundBorderless"
+            app:tint="#E2F163" />
+            
         <ImageView
-            android:id="@+id/searchButton"
+            android:id="@+id/communityButton"
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
-            android:src="@drawable/outline_artist_24"
-            android:contentDescription="Search"
+            android:src="@drawable/outline_adjust_24"
+            android:contentDescription="Community"
             android:scaleType="centerInside"
-            android:background="?attr/selectableItemBackgroundBorderless" />
-        <ImageView
-            android:id="@+id/profileButton"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:src="@drawable/outline_assignment_ind_24"
-            android:contentDescription="Profile"
-            android:scaleType="centerInside"
-            android:background="?attr/selectableItemBackgroundBorderless" />
+            android:background="?attr/selectableItemBackgroundBorderless"
+            app:tint="@color/white" />
     </LinearLayout>
 
 
