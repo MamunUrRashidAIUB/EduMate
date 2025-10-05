@@ -13,6 +13,7 @@ class AddAssignmentActivity : BaseActivity() {
     private lateinit var assignmentRepository: AssignmentRepository
     
     // UI Elements
+    private lateinit var greetingTextView: TextView
     private lateinit var assignmentTitleInput: EditText
     private lateinit var subjectSpinner: Spinner
     private lateinit var descriptionInput: EditText
@@ -36,9 +37,11 @@ class AddAssignmentActivity : BaseActivity() {
         initializeViews()
         setupClickListeners()
         setupSubjectSpinner()
+        updateGreeting()
     }
     
     private fun initializeViews() {
+        greetingTextView = findViewById(R.id.greetingText)
         assignmentTitleInput = findViewById(R.id.assignmentTitleInput)
         subjectSpinner = findViewById(R.id.subjectSpinner)
         descriptionInput = findViewById(R.id.descriptionInput)
@@ -173,6 +176,32 @@ class AddAssignmentActivity : BaseActivity() {
                 } else {
                     Toast.makeText(this, "❌ SAVE FAILED: ${error ?: "Unknown error"}", Toast.LENGTH_LONG).show()
                 }
+            }
+        }
+    }
+    
+    private fun updateGreeting() {
+        val userName = authManager.getUserName()
+        if (userName.isNotEmpty()) {
+            greetingTextView.text = "Hi, $userName"
+        } else {
+            // If name is not available, try to fetch it again
+            val currentUser = authManager.getCurrentUser()
+            if (currentUser != null) {
+                authManager.checkAuthState { isLoggedIn ->
+                    if (isLoggedIn) {
+                        runOnUiThread {
+                            val updatedName = authManager.getUserName()
+                            greetingTextView.text = if (updatedName.isNotEmpty()) {
+                                "Hi, $updatedName"
+                            } else {
+                                "Hi, User"
+                            }
+                        }
+                    }
+                }
+            } else {
+                greetingTextView.text = "Hi, User"
             }
         }
     }

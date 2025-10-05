@@ -19,6 +19,7 @@ class HomeAssignmentActivity : BaseActivity() {
     private lateinit var recyclerView: RecyclerView
     private lateinit var emptyStateText: TextView
     private lateinit var assignmentRepository: AssignmentRepository
+    private lateinit var greetingTextView: TextView
     
     companion object {
         const val ADD_ASSIGNMENT_REQUEST_CODE = 1001
@@ -32,6 +33,7 @@ class HomeAssignmentActivity : BaseActivity() {
         initializeComponents()
         setupRecyclerView()
         setupClickListeners()
+        updateGreeting()
         loadAssignments()
     }
     
@@ -41,6 +43,7 @@ class HomeAssignmentActivity : BaseActivity() {
         // Find views
         recyclerView = findViewById(R.id.assignmentsRecyclerView)
         emptyStateText = findViewById(R.id.emptyStateText)
+        greetingTextView = findViewById(R.id.greetingText)
     }
     
     private fun setupRecyclerView() {
@@ -146,6 +149,32 @@ class HomeAssignmentActivity : BaseActivity() {
         if (requestCode == ADD_ASSIGNMENT_REQUEST_CODE && resultCode == RESULT_OK) {
             // Refresh the assignments list
             loadAssignments()
+        }
+    }
+    
+    private fun updateGreeting() {
+        val userName = authManager.getUserName()
+        if (userName.isNotEmpty()) {
+            greetingTextView.text = "Hi, $userName"
+        } else {
+            // If name is not available, try to fetch it again
+            val currentUser = authManager.getCurrentUser()
+            if (currentUser != null) {
+                authManager.checkAuthState { isLoggedIn ->
+                    if (isLoggedIn) {
+                        runOnUiThread {
+                            val updatedName = authManager.getUserName()
+                            greetingTextView.text = if (updatedName.isNotEmpty()) {
+                                "Hi, $updatedName"
+                            } else {
+                                "Hi, User"
+                            }
+                        }
+                    }
+                }
+            } else {
+                greetingTextView.text = "Hi, User"
+            }
         }
     }
 }

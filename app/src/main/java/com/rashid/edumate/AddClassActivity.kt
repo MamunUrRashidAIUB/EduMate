@@ -10,6 +10,7 @@ class AddClassActivity : BaseActivity() {
     private lateinit var classRepository: ClassRepository
     
     // UI Elements
+    private lateinit var greetingTextView: TextView
     private lateinit var classNameInput: EditText
     private lateinit var backButton: LinearLayout
     private lateinit var saveButton: Button
@@ -34,9 +35,11 @@ class AddClassActivity : BaseActivity() {
         // Initialize UI
         initializeViews()
         setupClickListeners()
+        updateGreeting()
     }
     
     private fun initializeViews() {
+        greetingTextView = findViewById(R.id.greetingText)
         classNameInput = findViewById(R.id.classNameInput)
         backButton = findViewById(R.id.backButton)
         saveButton = findViewById(R.id.saveClassButton)
@@ -133,6 +136,32 @@ class AddClassActivity : BaseActivity() {
                 } else {
                     Toast.makeText(this, "❌ SAVE FAILED: ${error ?: "Unknown error"}", Toast.LENGTH_LONG).show()
                 }
+            }
+        }
+    }
+    
+    private fun updateGreeting() {
+        val userName = authManager.getUserName()
+        if (userName.isNotEmpty()) {
+            greetingTextView.text = "Hi, $userName"
+        } else {
+            // If name is not available, try to fetch it again
+            val currentUser = authManager.getCurrentUser()
+            if (currentUser != null) {
+                authManager.checkAuthState { isLoggedIn ->
+                    if (isLoggedIn) {
+                        runOnUiThread {
+                            val updatedName = authManager.getUserName()
+                            greetingTextView.text = if (updatedName.isNotEmpty()) {
+                                "Hi, $updatedName"
+                            } else {
+                                "Hi, User"
+                            }
+                        }
+                    }
+                }
+            } else {
+                greetingTextView.text = "Hi, User"
             }
         }
     }
