@@ -150,23 +150,14 @@ class AddAssignmentActivity : BaseActivity() {
             Toast.makeText(this, "Please select a due date", Toast.LENGTH_SHORT).show()
             return
         }
-        
-        // Debug info
-        Toast.makeText(this, "Saving assignment for user: ${authManager.getUserName()}", Toast.LENGTH_SHORT).show()
-        
-        // Create assignment model
         val newAssignment = Assignment(
             title = title,
             description = description,
-            classId = subject, // Using subject as classId for now
+            classId = subject,
             dueDate = selectedDueDate,
-            maxPoints = 100 // Default points
+            maxPoints = 100
         )
         
-        // Debug: Show what we're trying to save
-        Toast.makeText(this, "Attempting to save assignment: $title", Toast.LENGTH_SHORT).show()
-        
-        // Save to Firebase
         assignmentRepository.addAssignment(newAssignment) { success, error ->
             runOnUiThread {
                 if (success) {

@@ -25,7 +25,6 @@ class HomeClassActivity : BaseActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.homeclass)
         
-        // Initialize components
         initializeComponents()
         setupRecyclerView()
         setupClickListeners()
@@ -36,7 +35,6 @@ class HomeClassActivity : BaseActivity() {
     private fun initializeComponents() {
         classRepository = ClassRepository()
         
-        // Find views
         recyclerView = findViewById(R.id.classesRecyclerView)
         emptyStateText = findViewById(R.id.emptyStateText)
         greetingTextView = findViewById(R.id.greetingText)
@@ -45,11 +43,9 @@ class HomeClassActivity : BaseActivity() {
     private fun setupRecyclerView() {
         classAdapter = ClassAdapter(
             onClassClick = { classModel ->
-                // Handle class item click - could open class details
                 showClassDetails(classModel)
             },
             onOptionsClick = { classModel ->
-                // Handle options menu click - edit/delete class
                 showClassOptions(classModel)
             }
         )
@@ -61,10 +57,8 @@ class HomeClassActivity : BaseActivity() {
     }
     
     private fun setupClickListeners() {
-        // Initialize add button
         val btnAddClass = findViewById<FrameLayout>(R.id.btnAddClass)
         
-        // Set click listener for add button
         btnAddClass.setOnClickListener {
             val intent = Intent(this, AddClassActivity::class.java)
             startActivityForResult(intent, ADD_CLASS_REQUEST_CODE)
@@ -72,20 +66,13 @@ class HomeClassActivity : BaseActivity() {
     }
     
     private fun loadClasses() {
-        // Debug: Check if user is authenticated
         if (!authManager.isUserLoggedIn()) {
-            Toast.makeText(this, "User not logged in!", Toast.LENGTH_LONG).show()
             showEmptyState()
             return
         }
         
-        Toast.makeText(this, "Loading classes...", Toast.LENGTH_SHORT).show()
-        
         classRepository.getUpcomingClasses { classes ->
             runOnUiThread {
-                Toast.makeText(this, "Found ${classes.size} classes", Toast.LENGTH_LONG).show()
-                
-                // Debug: Show class names
                 if (classes.isNotEmpty()) {
                     val classNames = classes.map { it.className }.joinToString(", ")
                     Toast.makeText(this, "Classes: $classNames", Toast.LENGTH_LONG).show()
@@ -104,12 +91,9 @@ class HomeClassActivity : BaseActivity() {
     private fun showEmptyState() {
         recyclerView.visibility = View.GONE
         emptyStateText.visibility = View.VISIBLE
-        emptyStateText.text = "No classes yet.\nTap + to add your first class!\n\n👆 Tap here to refresh & debug"
+        emptyStateText.text = "No classes yet.\nTap + to add your first class!"
         
-        // Add click to refresh with debug info
         emptyStateText.setOnClickListener {
-            val user = authManager.getCurrentUser()
-            Toast.makeText(this, "🔄 Refreshing for user: ${user?.uid}", Toast.LENGTH_LONG).show()
             loadClasses()
         }
     }
@@ -120,7 +104,6 @@ class HomeClassActivity : BaseActivity() {
     }
     
     private fun showClassDetails(classModel: ClassModel) {
-        // For now, show a simple dialog with class details
         AlertDialog.Builder(this)
             .setTitle(classModel.className)
             .setMessage("""
@@ -147,7 +130,6 @@ class HomeClassActivity : BaseActivity() {
     }
     
     private fun editClass(classModel: ClassModel) {
-        // TODO: Implement edit functionality
         Toast.makeText(this, "Edit functionality coming soon!", Toast.LENGTH_SHORT).show()
     }
     

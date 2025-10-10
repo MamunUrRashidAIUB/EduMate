@@ -30,37 +30,31 @@ class ClassAdapter(
             classNameText.text = classModel.className
             subjectText.text = classModel.subject
             
-            // Display schedule
             scheduleText.text = if (classModel.schedule.isNotEmpty()) {
                 classModel.schedule
             } else {
                 "No schedule set"
             }
             
-            // Display time
             timeText.text = if (classModel.time.isNotEmpty()) {
                 classModel.time
             } else {
                 "Time TBD"
             }
             
-            // Display room
             roomText.text = if (classModel.room.isNotEmpty()) {
                 classModel.room
             } else {
                 "Room: TBD"
             }
             
-            // Set color indicator
             try {
                 val color = android.graphics.Color.parseColor(classModel.color)
                 colorIndicator.setBackgroundColor(color)
             } catch (e: Exception) {
-                // Fallback to default color
                 colorIndicator.setBackgroundColor(android.graphics.Color.parseColor("#E2F163"))
             }
             
-            // Click listeners
             itemView.setOnClickListener {
                 onClassClick(classModel)
             }
@@ -90,7 +84,7 @@ class ClassAdapter(
     }
     
     fun addClass(classModel: ClassModel) {
-        classes.add(0, classModel) // Add to beginning
+        classes.add(0, classModel)
         notifyItemInserted(0)
     }
     

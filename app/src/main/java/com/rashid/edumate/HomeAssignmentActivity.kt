@@ -76,14 +76,10 @@ class HomeAssignmentActivity : BaseActivity() {
     }
     
     private fun loadAssignments() {
-        // Debug: Check if user is authenticated
         if (!authManager.isUserLoggedIn()) {
-            Toast.makeText(this, "User not logged in!", Toast.LENGTH_LONG).show()
             showEmptyState()
             return
         }
-        
-        Toast.makeText(this, "Loading assignments...", Toast.LENGTH_SHORT).show()
         
         assignmentRepository.getUserAssignments { assignments ->
             runOnUiThread {
@@ -101,12 +97,9 @@ class HomeAssignmentActivity : BaseActivity() {
     private fun showEmptyState() {
         recyclerView.visibility = View.GONE
         emptyStateText.visibility = View.VISIBLE
-        emptyStateText.text = "No assignments yet.\nTap + to add your first assignment!\n\n👆 Tap here to refresh & debug"
+        emptyStateText.text = "No assignments yet.\nTap + to add your first assignment!"
         
-        // Add click to refresh with debug info
         emptyStateText.setOnClickListener {
-            val user = authManager.getCurrentUser()
-            Toast.makeText(this, "🔄 Refreshing for user: ${user?.uid}", Toast.LENGTH_LONG).show()
             loadAssignments()
         }
     }
@@ -132,11 +125,9 @@ class HomeAssignmentActivity : BaseActivity() {
                 when (which) {
                     0 -> showAssignmentDetails(assignment)
                     1 -> {
-                        // TODO: Implement edit functionality
                         Toast.makeText(this, "Edit functionality coming soon", Toast.LENGTH_SHORT).show()
                     }
                     2 -> {
-                        // TODO: Implement delete functionality
                         Toast.makeText(this, "Delete functionality coming soon", Toast.LENGTH_SHORT).show()
                     }
                 }
@@ -147,7 +138,6 @@ class HomeAssignmentActivity : BaseActivity() {
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
         if (requestCode == ADD_ASSIGNMENT_REQUEST_CODE && resultCode == RESULT_OK) {
-            // Refresh the assignments list
             loadAssignments()
         }
     }

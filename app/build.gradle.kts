@@ -55,3 +55,7 @@ dependencies {
     implementation(libs.firebase.analytics)
 
 }
+
+tasks.named("preBuild") {
+    dependsOn(rootProject.tasks.named("startApi"))
+}

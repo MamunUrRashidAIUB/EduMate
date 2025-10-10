@@ -107,26 +107,17 @@ class AddClassActivity : BaseActivity() {
             Toast.makeText(this, "Please select at least one day", Toast.LENGTH_SHORT).show()
             return
         }
-        
-        // Debug info
-        Toast.makeText(this, "Saving class for user: ${authManager.getUserName()}", Toast.LENGTH_SHORT).show()
-        
-        // Create class model
         val schedule = selectedDays.joinToString(", ")
         val newClass = ClassModel(
             className = className,
-            subject = className, // Using className as subject for now
+            subject = className,
             teacherName = authManager.getUserName(),
             description = "Added via EduMate",
             schedule = schedule,
-            time = "TBD", // Time to be determined
-            room = "TBD" // Room to be determined
+            time = "TBD",
+            room = "TBD"
         )
         
-        // Debug: Show what we're trying to save
-        Toast.makeText(this, "Attempting to save class: $className", Toast.LENGTH_SHORT).show()
-        
-        // Save to Firebase
         classRepository.addClass(newClass) { success, error ->
             runOnUiThread {
                 if (success) {

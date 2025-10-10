@@ -1,11 +1,10 @@
 package com.rashid.edumate.models
 
-// Data models for Firebase
 data class User(
     val userId: String = "",
     val name: String = "",
     val email: String = "",
-    val role: String = "student", // student, teacher, admin
+    val role: String = "student",
     val profileImage: String = "",
     val createdAt: Long = System.currentTimeMillis()
 )
@@ -18,10 +17,10 @@ data class ClassModel(
     val teacherName: String = "",
     val students: Map<String, Boolean> = mapOf(),
     val description: String = "",
-    val schedule: String = "", // Days of week (e.g., "Mon,Wed,Fri")
-    val time: String = "", // Class time (e.g., "10:00 AM - 11:30 AM")
-    val room: String = "", // Classroom or location
-    val color: String = "#B19CD9", // Color for UI display
+    val schedule: String = "",
+    val time: String = "",
+    val room: String = "",
+    val color: String = "#B19CD9",
     val isActive: Boolean = true,
     val createdAt: Long = System.currentTimeMillis()
 )
